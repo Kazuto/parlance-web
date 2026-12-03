@@ -159,8 +159,9 @@ function handleSubmit() {
           teleport-to="body"
           :options="roleOptions"
           :disabled="isPending"
-          >{{ t("ssoProviders.newAccounts") }}</Select
         >
+          {{ t("ssoProviders.newAccounts") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t("ssoProviders.newAccountsHelp") }}
         </p>

@@ -101,9 +101,9 @@ const STATUS_COLORS = {
             <p
               class="min-w-0 flex-1 text-[13px] font-bold break-words dark:text-neutral-50"
             >
-              <span>{{
-                match.terminology?.term ?? match.matchedWords?.join(", ")
-              }}</span>
+              <span>
+                {{ match.terminology?.term ?? match.matchedWords?.join(", ") }}
+              </span>
               <Icon
                 name="arrow-right"
                 type="bold"
@@ -111,15 +111,16 @@ const STATUS_COLORS = {
                 class="mx-1.5 -mt-px align-middle text-neutral-500 dark:text-neutral-300"
               />
               <span class="sr-only"> → </span>
-              <span class="text-primary-700 dark:text-primary-500">{{
-                match.targetTranslation
-              }}</span>
+              <span class="text-primary-700 dark:text-primary-500">
+                {{ match.targetTranslation }}
+              </span>
               <span
                 v-if="match.targetStatus === 'REVIEW_STATUS_DRAFT'"
                 class="ml-1.5 rounded-[6px] bg-yellow-50 px-1.5 py-px align-middle text-[10.5px] font-bold text-yellow-700 squircle dark:bg-amber-400/15 dark:text-amber-300"
                 :title="t('review.draftDefinitionHint')"
-                >{{ t("review.draft") }}</span
               >
+                {{ t("review.draft") }}
+              </span>
             </p>
             <!-- Icon only, so the term keeps the row's width in every language. -->
             <BaseIconButton

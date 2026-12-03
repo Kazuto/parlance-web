@@ -80,8 +80,9 @@ function handleSubmit() {
         :options="scopeOptions"
         :disabled="isPending || scopesLoading"
         :placeholder="t('tags.pickScopes')"
-        >{{ t("nav.scopes") }}</Select
       >
+        {{ t("nav.scopes") }}
+      </Select>
       <template v-if="scopeIds.length">
         <p
           v-if="!tagOptions.length"
@@ -97,8 +98,9 @@ function handleSubmit() {
             :options="addOptions"
             :disabled="isPending"
             :placeholder="t('tags.select')"
-            >{{ t("entries.bulkAddTags") }}</Select
           >
+            {{ t("entries.bulkAddTags") }}
+          </Select>
           <Select
             v-model="removeTagIds"
             teleport-to="body"
@@ -106,8 +108,9 @@ function handleSubmit() {
             :options="removeOptions"
             :disabled="isPending"
             :placeholder="t('tags.select')"
-            >{{ t("entries.bulkRemoveTags") }}</Select
           >
+            {{ t("entries.bulkRemoveTags") }}
+          </Select>
         </template>
       </template>
       <p class="text-sm text-neutral-500 dark:text-neutral-400">

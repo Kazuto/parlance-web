@@ -42,9 +42,9 @@ watch(webhookId, () => (page.value = 1));
           @click="delivery.id && emit('open', delivery.id)"
         >
           <WebhookDeliveryStatus :status="delivery.status" />
-          <span class="text-xs text-neutral-600 dark:text-neutral-300">{{
-            t(`webhooks.event.${delivery.event}`)
-          }}</span>
+          <span class="text-xs text-neutral-600 dark:text-neutral-300">
+            {{ t(`webhooks.event.${delivery.event}`) }}
+          </span>
           <RelativeTime
             v-if="delivery.createdAt"
             class="text-xs text-neutral-500 dark:text-neutral-400"

@@ -121,14 +121,16 @@ const unlisted = computed(() => totals.value.changes - changes.value.length);
           <span
             class="truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400"
             :title="change.key ?? ''"
-            >{{ change.key }}</span
           >
+            {{ change.key }}
+          </span>
           <span
             v-if="change.action && ACTIONS[change.action]"
             class="shrink-0 rounded-[6px] px-1.5 py-0.5 text-[10.5px] font-bold squircle"
             :class="ACTIONS[change.action]!.class"
-            >{{ t(ACTIONS[change.action]!.label) }}</span
           >
+            {{ t(ACTIONS[change.action]!.label) }}
+          </span>
           <EditorQaNotice
             v-if="change.sourceTranslation && change.newTranslation"
             :source="change.sourceTranslation"

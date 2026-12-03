@@ -29,11 +29,14 @@ change, or CI and the Docker build fail.
 
 ## Checks
 
-| Command              | What it does                               |
-| -------------------- | ------------------------------------------ |
-| `bun run test`       | Vitest, see [Tests](#tests)                |
-| `bun run typecheck`  | `nuxt typecheck`                           |
-| `bun run code:check` | ESLint and Prettier; `code:fix` fixes both |
+| Command              | What it does                                         |
+| -------------------- | ---------------------------------------------------- |
+| `bun run test`       | Vitest, see [Tests](#tests)                          |
+| `bun run typecheck`  | `nuxt typecheck`                                     |
+| `bun run code:check` | oxlint, ESLint and oxfmt; `code:fix` fixes all three |
+
+Oxlint runs the lint rules it has; it can't read Vue templates, so ESLint checks
+`.vue` files for the rest. Oxfmt formats everything.
 
 The pre-commit hook runs lint-staged on the staged files, then the tests. CI runs
 lint, type check and tests on pushes and pull requests to `main` and `develop`.

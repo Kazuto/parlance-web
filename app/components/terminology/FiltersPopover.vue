@@ -27,23 +27,24 @@ const { t } = useI18n();
   >
     <!-- What state the terms' definitions are in, in the selected languages -->
     <label class="flex flex-col gap-1">
-      <span
-        class="text-xs font-medium text-neutral-500 dark:text-neutral-400"
-        >{{ t("entries.translationStatus") }}</span
-      >
+      <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+        {{ t("entries.translationStatus") }}
+      </span>
       <Select
         v-model="status"
         dense
         :options="statusOptions"
         :aria-label="t('entries.translationStatus')"
       />
-      <span class="text-xs text-neutral-500 dark:text-neutral-400">{{
-        t(
-          localeIds.length
-            ? "terminologies.filterSelectedHelp"
-            : "entries.filterAllHelp",
-        )
-      }}</span>
+      <span class="text-xs text-neutral-500 dark:text-neutral-400">
+        {{
+          t(
+            localeIds.length
+              ? "terminologies.filterSelectedHelp"
+              : "entries.filterAllHelp",
+          )
+        }}
+      </span>
     </label>
   </EditorFiltersPopover>
 </template>
