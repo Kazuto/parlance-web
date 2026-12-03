@@ -15,6 +15,8 @@ export default withNuxt(
   {
     rules: {
       "vue/no-multiple-template-root": "off",
+      // oxfmt writes void elements as <input />.
+      "vue/html-self-closing": ["warn", { html: { void: "always" } }],
       // Oxlint runs these through its JS plugin support.
       "nuxt/prefer-import-meta": "off",
       "nuxt/no-nuxt-config-test-key": "off",

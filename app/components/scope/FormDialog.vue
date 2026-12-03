@@ -173,7 +173,6 @@ function handleSubmit() {
       >
         {{ t("scopes.color") }}
         <template #prepend>
-          <!-- prettier-ignore -->
           <input
             type="color"
             class="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0"
@@ -181,7 +180,7 @@ function handleSubmit() {
             :disabled="isPending"
             :aria-label="t('scopes.pickColor')"
             @input="form.color = ($event.target as HTMLInputElement).value"
-          >
+          />
         </template>
       </Input>
       <div class="space-y-1">
