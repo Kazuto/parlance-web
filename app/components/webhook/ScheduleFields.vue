@@ -27,8 +27,9 @@ const presetOptions = computed(() =>
         teleport-to="body"
         :options="presetOptions"
         :disabled
-        >{{ t("webhooks.schedule.label") }}</Select
       >
+        {{ t("webhooks.schedule.label") }}
+      </Select>
       <div
         v-if="schedule.preset === 'daily' || schedule.preset === 'weekly'"
         class="grid gap-3 sm:grid-cols-2"
@@ -39,15 +40,17 @@ const presetOptions = computed(() =>
           teleport-to="body"
           :options="weekdayOptions"
           :disabled
-          >{{ t("schedule.weekday") }}</Select
         >
+          {{ t("schedule.weekday") }}
+        </Select>
         <Select
           v-model="schedule.hour"
           teleport-to="body"
           :options="hourOptions"
           :disabled
-          >{{ t("common.time") }}</Select
         >
+          {{ t("common.time") }}
+        </Select>
       </div>
       <Input
         v-if="schedule.preset === 'custom'"
@@ -55,8 +58,9 @@ const presetOptions = computed(() =>
         :disabled
         placeholder="0 9,17 * * 1-5"
         :helper="t('schedule.customHelp')"
-        >{{ t("schedule.cron") }}</Input
       >
+        {{ t("schedule.cron") }}
+      </Input>
     </div>
     <p class="text-xs text-neutral-500 dark:text-neutral-400">
       {{

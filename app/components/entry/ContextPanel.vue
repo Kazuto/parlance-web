@@ -87,15 +87,17 @@ const history = computed(() => data.value?.history ?? []);
           >
             <span
               class="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400"
-              >{{ t("context.source", { language: sourceLocaleName }) }}</span
             >
+              {{ t("context.source", { language: sourceLocaleName }) }}
+            </span>
             <span
               class="text-[13px] leading-normal whitespace-pre-wrap dark:text-neutral-100"
               :dir="
                 sourceLocaleCode ? textDirection(sourceLocaleCode) : undefined
               "
-              >{{ sourceText }}</span
             >
+              {{ sourceText }}
+            </span>
           </div>
           <EntryTerminologyHints
             :key="`${entryId}-${localeId}`"

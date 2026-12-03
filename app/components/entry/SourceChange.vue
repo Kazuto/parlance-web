@@ -41,18 +41,21 @@ const direction = computed(() =>
     <div class="flex flex-col gap-0.5">
       <span
         class="text-[12.5px] font-bold text-orange-800 dark:text-orange-200"
-        >{{ t("context.sourceChanged", { language: sourceLocaleName }) }}</span
       >
+        {{ t("context.sourceChanged", { language: sourceLocaleName }) }}
+      </span>
       <span
         class="text-[12px] leading-relaxed text-orange-900/70 dark:text-orange-100/70"
-        >{{ t("context.sourceChangedHint") }}</span
       >
+        {{ t("context.sourceChangedHint") }}
+      </span>
     </div>
     <div class="flex flex-col gap-1">
       <span
         class="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400"
-        >{{ t("context.sourceBefore") }}</span
       >
+        {{ t("context.sourceBefore") }}
+      </span>
       <p
         v-if="error && !data"
         role="alert"
@@ -78,26 +81,28 @@ const direction = computed(() =>
         v-else-if="before.trim()"
         class="rounded-xl bg-white/70 px-2.5 py-2 text-[13px] leading-normal whitespace-pre-wrap text-neutral-600 line-through decoration-red-400/60 squircle dark:bg-black/20 dark:text-neutral-300"
         :dir="direction"
-        >{{ before }}</span
       >
+        {{ before }}
+      </span>
       <span
         v-else
         class="text-[12.5px] text-neutral-500 italic dark:text-neutral-400"
-        >{{ t("context.sourceBeforeNone") }}</span
       >
+        {{ t("context.sourceBeforeNone") }}
+      </span>
     </div>
     <div class="flex flex-col gap-1">
       <span
         class="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400"
-        >{{ t("context.sourceNow") }}</span
       >
+        {{ t("context.sourceNow") }}
+      </span>
       <span
         class="rounded-xl bg-white px-2.5 py-2 text-[13px] leading-normal whitespace-pre-wrap squircle dark:bg-black/30 dark:text-neutral-100"
         :dir="direction"
-        >{{
-          sourceText.trim() ? sourceText : t("context.emptyTranslation")
-        }}</span
       >
+        {{ sourceText.trim() ? sourceText : t("context.emptyTranslation") }}
+      </span>
     </div>
   </section>
 </template>

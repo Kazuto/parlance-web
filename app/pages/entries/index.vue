@@ -1203,9 +1203,9 @@ watch(
           {{ selectedDuplicatesLabel }}
         </Chip>
       </div>
-      <span v-if="scopeError" class="text-xs text-red-600">{{
-        t("scopes.loadFailed")
-      }}</span>
+      <span v-if="scopeError" class="text-xs text-red-600">
+        {{ t("scopes.loadFailed") }}
+      </span>
       <EditorRefreshStatus
         :refreshing="isFetching && !isFetchingNextPage && !isSaving"
         :failed="!!error"
@@ -1371,9 +1371,9 @@ watch(
           class="flex h-full flex-col items-center justify-center gap-2 text-sm text-red-600"
         >
           {{ t("entries.entryLoadFailed") }}
-          <Button ghost dense @click="() => refetchDetail()">{{
-            t("common.retry")
-          }}</Button>
+          <Button ghost dense @click="() => refetchDetail()">
+            {{ t("common.retry") }}
+          </Button>
         </div>
         <template v-else-if="item && selectedLocaleIds.length > 0">
           <EditorTranslationRow

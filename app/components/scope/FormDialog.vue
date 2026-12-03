@@ -190,8 +190,9 @@ function handleSubmit() {
           teleport-to="body"
           :options="formatOptions"
           :disabled="isPending"
-          >{{ t("scopes.exportFormat") }}</Select
         >
+          {{ t("scopes.exportFormat") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t("scopes.exportFormatHelp") }}
         </p>

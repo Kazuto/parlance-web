@@ -102,8 +102,9 @@ function submit() {
         :options="localeOptions"
         :disabled="pending"
         :placeholder="t('common.allLanguages')"
-        >{{ t("common.languages") }}</Select
       >
+        {{ t("common.languages") }}
+      </Select>
       <div class="space-y-1">
         <Select
           v-model="scopeIds"
@@ -113,8 +114,9 @@ function submit() {
           :disabled="pending || scopesLoading"
           :invalid="!!scopeError"
           :placeholder="t('scopes.all')"
-          >{{ t("nav.scopes") }}</Select
         >
+          {{ t("nav.scopes") }}
+        </Select>
         <p v-if="scopeError" role="alert" class="text-xs text-red-600">
           {{ t("scopes.loadFailed") }}
         </p>
@@ -127,8 +129,9 @@ function submit() {
           :options="tagOptions"
           :disabled="pending"
           :placeholder="t('tags.select')"
-          >{{ t("tags.title") }}</Select
         >
+          {{ t("tags.title") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t("tags.exportHelp") }}
         </p>
@@ -138,10 +141,11 @@ function submit() {
         teleport-to="body"
         :options="formatOptions"
         :disabled="pending"
-        >{{
-          scopeIds.length ? t("export.zip.fallbackFormat") : t("common.format")
-        }}</Select
       >
+        {{
+          scopeIds.length ? t("export.zip.fallbackFormat") : t("common.format")
+        }}
+      </Select>
       <Checkbox
         v-model="includeDrafts"
         :disabled="pending"

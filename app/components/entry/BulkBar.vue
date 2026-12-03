@@ -130,9 +130,9 @@ function onMore(value: string) {
     role="region"
     :aria-label="t('entries.bulkActions')"
   >
-    <span class="font-medium" aria-live="polite">{{
-      t("entries.bulkSelected", { count: count }, count)
-    }}</span>
+    <span class="font-medium" aria-live="polite">
+      {{ t("entries.bulkSelected", { count: count }, count) }}
+    </span>
     <Button
       v-if="!allLoadedChecked"
       type="button"

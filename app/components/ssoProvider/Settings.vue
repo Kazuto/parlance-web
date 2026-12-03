@@ -99,8 +99,9 @@ async function runTest(provider: SsoProvider) {
         </div>
         <code
           class="block rounded-lg bg-neutral-100 px-2 py-1 font-mono text-xs break-all dark:bg-white/5"
-          >{{ redirectUri }}</code
         >
+          {{ redirectUri }}
+        </code>
       </div>
 
       <Text v-if="!isLoading && !providers.length" muted size="sm">

@@ -36,10 +36,9 @@ const { t } = useI18n();
     @clear="emit('clear')"
   >
     <label class="flex flex-col gap-1">
-      <span
-        class="text-xs font-medium text-neutral-500 dark:text-neutral-400"
-        >{{ t("nav.scopes") }}</span
-      >
+      <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+        {{ t("nav.scopes") }}
+      </span>
       <Select
         :model-value="scopeIds"
         dense
@@ -55,10 +54,9 @@ const { t } = useI18n();
 
     <!-- Tags narrow scopes, so they are offered once scopes are picked. -->
     <label v-if="scopeIds.length" class="flex flex-col gap-1">
-      <span
-        class="text-xs font-medium text-neutral-500 dark:text-neutral-400"
-        >{{ t("tags.title") }}</span
-      >
+      <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+        {{ t("tags.title") }}
+      </span>
       <Select
         :model-value="tagIds"
         dense
@@ -74,15 +72,15 @@ const { t } = useI18n();
       <span
         v-if="tagOptions.length"
         class="text-xs text-neutral-500 dark:text-neutral-400"
-        >{{ t("tags.filterHelp") }}</span
       >
+        {{ t("tags.filterHelp") }}
+      </span>
     </label>
 
     <label v-if="releaseOptions.length" class="flex flex-col gap-1">
-      <span
-        class="text-xs font-medium text-neutral-500 dark:text-neutral-400"
-        >{{ t("nav.releases") }}</span
-      >
+      <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+        {{ t("nav.releases") }}
+      </span>
       <Select
         :model-value="releaseIds"
         dense
@@ -103,41 +101,47 @@ const { t } = useI18n();
       <label class="flex flex-col gap-1">
         <span
           class="text-xs font-medium text-neutral-500 dark:text-neutral-400"
-          >{{ t("entries.translationStatus") }}</span
         >
+          {{ t("entries.translationStatus") }}
+        </span>
         <Select
           v-model="status"
           dense
           :options="statusOptions"
           :aria-label="t('entries.translationStatus')"
         />
-        <span class="text-xs text-neutral-500 dark:text-neutral-400">{{
-          t(
-            localeIds.length
-              ? "entries.filterSelectedHelp"
-              : "entries.filterAllHelp",
-          )
-        }}</span>
+        <span class="text-xs text-neutral-500 dark:text-neutral-400">
+          {{
+            t(
+              localeIds.length
+                ? "entries.filterSelectedHelp"
+                : "entries.filterAllHelp",
+            )
+          }}
+        </span>
       </label>
 
       <label class="flex flex-col gap-1">
         <span
           class="text-xs font-medium text-neutral-500 dark:text-neutral-400"
-          >{{ t("entries.duplicates") }}</span
         >
+          {{ t("entries.duplicates") }}
+        </span>
         <Select
           v-model="duplicates"
           dense
           :options="duplicateOptions"
           :aria-label="t('entries.duplicates')"
         />
-        <span class="text-xs text-neutral-500 dark:text-neutral-400">{{
-          t(
-            duplicates === "different"
-              ? "entries.duplicatesDifferentHelp"
-              : "entries.duplicatesHelp",
-          )
-        }}</span>
+        <span class="text-xs text-neutral-500 dark:text-neutral-400">
+          {{
+            t(
+              duplicates === "different"
+                ? "entries.duplicatesDifferentHelp"
+                : "entries.duplicatesHelp",
+            )
+          }}
+        </span>
       </label>
     </div>
   </EditorFiltersPopover>

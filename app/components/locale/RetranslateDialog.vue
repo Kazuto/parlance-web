@@ -154,8 +154,9 @@ function takeBack() {
         teleport-to="body"
         :options="textOptions"
         :disabled="isPending"
-        >{{ t("locales.retranslateTexts") }}</Select
       >
+        {{ t("locales.retranslateTexts") }}
+      </Select>
 
       <div v-if="!forEntries" class="space-y-1">
         <Select
@@ -166,8 +167,9 @@ function takeBack() {
           :disabled="isPending || scopesLoading"
           :invalid="!!scopeError"
           :placeholder="t('scopes.all')"
-          >{{ t("nav.scopes") }}</Select
         >
+          {{ t("nav.scopes") }}
+        </Select>
         <p v-if="scopeError" role="alert" class="text-xs text-red-600">
           {{ t("scopes.loadFailed") }}
         </p>
