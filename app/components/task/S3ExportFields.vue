@@ -81,15 +81,17 @@ async function checkAccess() {
         :disabled
         placeholder="https://s3.example.com"
         :helper="t('tasks.s3.endpointHelp')"
-        >{{ t("tasks.s3.endpoint") }}</Input
       >
+        {{ t("tasks.s3.endpoint") }}
+      </Input>
       <Input
         v-model="form.region"
         :disabled
         placeholder="us-east-1"
         :helper="t('tasks.s3.regionHelp')"
-        >{{ t("tasks.s3.region") }}</Input
       >
+        {{ t("tasks.s3.region") }}
+      </Input>
     </div>
     <Input
       v-model="form.bucket"
@@ -97,8 +99,9 @@ async function checkAccess() {
       :disabled
       placeholder="translations"
       class="font-mono"
-      >{{ t("tasks.s3.bucket") }}</Input
     >
+      {{ t("tasks.s3.bucket") }}
+    </Input>
     <Checkbox
       v-model="form.pathStyle"
       :disabled
@@ -113,16 +116,18 @@ async function checkAccess() {
         autocomplete="off"
         :disabled
         class="font-mono"
-        >{{ t("tasks.s3.accessKeyId") }}</Input
       >
+        {{ t("tasks.s3.accessKeyId") }}
+      </Input>
       <Input
         v-model="token"
         type="password"
         autocomplete="off"
         :disabled="disabled || removeToken"
         :placeholder="hasToken ? t('tasks.s3.secretKeyKept') : undefined"
-        >{{ t("tasks.s3.secretKey") }}</Input
       >
+        {{ t("tasks.s3.secretKey") }}
+      </Input>
     </div>
     <p class="text-xs text-neutral-500 dark:text-neutral-400">
       {{ t("tasks.s3.secretKeyHelp") }}
@@ -149,16 +154,18 @@ async function checkAccess() {
         placeholder="i18n/manifest.json"
         class="font-mono"
         :helper="t('tasks.s3.manifestPathHelp')"
-        >{{ t("tasks.s3.manifestPath") }}</Input
       >
+        {{ t("tasks.s3.manifestPath") }}
+      </Input>
       <NumberInput
         v-model="form.hashLength"
         :min="8"
         :max="FULL_HASH_LENGTH"
         :disabled
         :helper="t('tasks.s3.hashLengthHelp')"
-        >{{ t("tasks.s3.hashLength") }}</NumberInput
       >
+        {{ t("tasks.s3.hashLength") }}
+      </NumberInput>
     </div>
 
     <TaskAccessCheck

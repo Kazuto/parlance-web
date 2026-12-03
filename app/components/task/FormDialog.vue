@@ -132,16 +132,18 @@ function handleSubmit() {
           required
           :disabled="isPending"
           :placeholder="t('tasks.namePlaceholder')"
-          >{{ t("common.name") }}</Input
         >
+          {{ t("common.name") }}
+        </Input>
         <Select
           teleport-to="body"
           :model-value="form.type"
           :options="typeOptions"
           :disabled="isPending || isEdit"
           @update:model-value="setType($event as TaskType)"
-          >{{ t("tasks.typeLabel") }}</Select
         >
+          {{ t("tasks.typeLabel") }}
+        </Select>
       </div>
 
       <TaskAiTranslateFields

@@ -161,8 +161,9 @@ function handleSubmit() {
               teleport-to="body"
               :disabled="isPending"
               :placeholder="t('releases.notScheduled')"
-              >{{ t("releases.date") }}</DatePicker
             >
+              {{ t("releases.date") }}
+            </DatePicker>
           </div>
           <div class="w-32">
             <TimePicker
@@ -170,8 +171,9 @@ function handleSubmit() {
               class="w-full"
               teleport-to="body"
               :disabled="isPending || !day"
-              >{{ t("common.time") }}</TimePicker
             >
+              {{ t("common.time") }}
+            </TimePicker>
           </div>
           <Button
             v-if="day"

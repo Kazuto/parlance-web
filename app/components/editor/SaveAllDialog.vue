@@ -19,12 +19,12 @@ const { t } = useI18n();
       {{ message }}
     </p>
     <div class="mt-6 flex justify-end gap-3">
-      <Button type="button" ghost @click="emit('close')">{{
-        t("common.cancel")
-      }}</Button>
-      <Button type="button" primary :disabled @click="emit('confirm')">{{
-        t("common.saveAll")
-      }}</Button>
+      <Button type="button" ghost @click="emit('close')">
+        {{ t("common.cancel") }}
+      </Button>
+      <Button type="button" primary :disabled @click="emit('confirm')">
+        {{ t("common.saveAll") }}
+      </Button>
     </div>
   </Dialog>
 </template>

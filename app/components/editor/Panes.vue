@@ -105,8 +105,9 @@ useResizeObserver(
         <span
           v-if="total !== undefined"
           class="rounded-[6px] bg-neutral-100 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-neutral-500 squircle dark:bg-white/5 dark:text-neutral-400"
-          >{{ total }}</span
         >
+          {{ total }}
+        </span>
       </div>
       <div
         class="col-start-1 row-start-2 flex h-9 items-center gap-2 border-b border-neutral-200 px-4 text-xs font-semibold text-neutral-500 md:border-r dark:border-white/5 dark:text-neutral-400"

@@ -18,10 +18,11 @@ const { t } = useI18n();
       v-if="translation"
       class="line-clamp-6 whitespace-pre-wrap"
       :dir="localeCode ? textDirection(localeCode) : undefined"
-      >{{ translation }}</span
     >
-    <span v-else class="italic opacity-70">{{
-      t("entries.noDefaultTranslation", { language: localeName })
-    }}</span>
+      {{ translation }}
+    </span>
+    <span v-else class="italic opacity-70">
+      {{ t("entries.noDefaultTranslation", { language: localeName }) }}
+    </span>
   </span>
 </template>

@@ -64,30 +64,35 @@ function status(running: string | undefined, newest?: AvailableRelease | null) {
           :data-testid="`update-${part.id}`"
         >
           <span class="font-semibold">{{ part.label }}</span>
-          <span class="text-neutral-500 dark:text-neutral-400">{{
-            t("versions.running", {
-              version: part.running ?? t("versions.unknown"),
-            })
-          }}</span>
+          <span class="text-neutral-500 dark:text-neutral-400">
+            {{
+              t("versions.running", {
+                version: part.running ?? t("versions.unknown"),
+              })
+            }}
+          </span>
           <template v-if="part.update">
-            <Badge variant="primary" dense>{{
-              t("versions.available", { version: part.update.version ?? "" })
-            }}</Badge>
-            <span class="text-neutral-500 dark:text-neutral-400">{{
-              formatDate(part.update.publishedAt)
-            }}</span>
+            <Badge variant="primary" dense>
+              {{
+                t("versions.available", { version: part.update.version ?? "" })
+              }}
+            </Badge>
+            <span class="text-neutral-500 dark:text-neutral-400">
+              {{ formatDate(part.update.publishedAt) }}
+            </span>
             <a
               v-if="part.update.url"
               :href="part.update.url"
               target="_blank"
               rel="noopener"
               class="font-semibold text-primary-600 hover:underline dark:text-primary-300"
-              >{{ t("versions.releaseNotes") }}</a
             >
+              {{ t("versions.releaseNotes") }}
+            </a>
           </template>
-          <span v-else class="text-neutral-500 dark:text-neutral-400">{{
-            status(part.running, part.newest)
-          }}</span>
+          <span v-else class="text-neutral-500 dark:text-neutral-400">
+            {{ status(part.running, part.newest) }}
+          </span>
         </li>
       </ul>
 

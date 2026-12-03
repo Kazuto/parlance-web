@@ -117,9 +117,9 @@ function revoke() {
                   <RelativeTime :timestamp="token.expiresAt" />
                 </template>
               </i18n-t>
-              <span v-else-if="!token.expiresAt">{{
-                t("apiTokens.neverExpires")
-              }}</span>
+              <span v-else-if="!token.expiresAt">
+                {{ t("apiTokens.neverExpires") }}
+              </span>
             </div>
           </div>
           <BaseIconButton

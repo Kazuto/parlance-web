@@ -179,8 +179,9 @@ function handleSubmit() {
         :options="scopeOptions"
         :disabled="isPending || scopesLoading"
         :placeholder="t('scopes.select')"
-        >{{ t("nav.scopes") }}</Select
       >
+        {{ t("nav.scopes") }}
+      </Select>
       <Select
         v-if="scopeIds.length && tagOptions.length"
         v-model="tagIds"
@@ -189,8 +190,9 @@ function handleSubmit() {
         :options="tagOptions"
         :disabled="isPending"
         :placeholder="t('tags.select')"
-        >{{ t("tags.title") }}</Select
       >
+        {{ t("tags.title") }}
+      </Select>
       <div
         v-if="can('read_release') && releaseOptions.length"
         class="space-y-1"
@@ -202,8 +204,9 @@ function handleSubmit() {
           :options="releaseOptions"
           :disabled="isPending"
           :placeholder="t('releases.select')"
-          >{{ t("nav.releases") }}</Select
         >
+          {{ t("nav.releases") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t("releases.entryHelp") }}
         </p>

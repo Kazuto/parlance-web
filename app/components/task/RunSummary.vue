@@ -28,19 +28,22 @@ const { t } = useI18n();
       </template>
     </template>
     <!-- Only S3 exports have a manifest, and say what they did in their own words. -->
-    <template v-else-if="run.summary?.outcome">{{
-      t(
-        `tasks.${run.summary.manifestUrl ? "s3.outcome" : "outcome"}.${run.summary.outcome}`,
-        { count: run.summary.changedFiles?.length ?? 0 },
-      )
-    }}</template>
+    <template v-else-if="run.summary?.outcome">
+      {{
+        t(
+          `tasks.${run.summary.manifestUrl ? "s3.outcome" : "outcome"}.${run.summary.outcome}`,
+          { count: run.summary.changedFiles?.length ?? 0 },
+        )
+      }}
+    </template>
     <a
       v-if="run.summary?.pullRequestUrl"
       :href="run.summary.pullRequestUrl"
       target="_blank"
       rel="noopener"
       class="ml-1 font-semibold text-primary-600 hover:underline dark:text-primary-300"
-      >{{ t("tasks.summary.pullRequest") }}</a
     >
+      {{ t("tasks.summary.pullRequest") }}
+    </a>
   </span>
 </template>

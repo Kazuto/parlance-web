@@ -107,8 +107,9 @@ function setFormat(index: number, format: ExportFormat) {
       :options="localeOptions"
       :disabled
       :placeholder="t('common.allLanguages')"
-      >{{ t("common.languages") }}</Select
     >
+      {{ t("common.languages") }}
+    </Select>
     <Select
       v-model="form.scopeIds"
       teleport-to="body"
@@ -116,8 +117,9 @@ function setFormat(index: number, format: ExportFormat) {
       :options="scopeOptions"
       :disabled
       :placeholder="t('scopes.all')"
-      >{{ t("nav.scopes") }}</Select
     >
+      {{ t("nav.scopes") }}
+    </Select>
   </div>
   <div v-if="form.scopeIds.length && tagOptions?.length" class="space-y-1">
     <Select
@@ -127,8 +129,9 @@ function setFormat(index: number, format: ExportFormat) {
       :options="tagOptions"
       :disabled
       :placeholder="t('tags.select')"
-      >{{ t("tags.title") }}</Select
     >
+      {{ t("tags.title") }}
+    </Select>
     <p class="text-xs text-neutral-500 dark:text-neutral-400">
       {{ t("tags.exportHelp") }}
     </p>

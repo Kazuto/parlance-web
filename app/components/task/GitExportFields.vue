@@ -72,20 +72,22 @@ async function checkAccess() {
       :disabled
       placeholder="acme/app"
       :helper="t('tasks.git.repositoryHelp')"
-      >{{ t("tasks.git.repository") }}</Input
     >
+      {{ t("tasks.git.repository") }}
+    </Input>
     <div class="grid gap-3 sm:grid-cols-2">
-      <Input v-model="form.baseBranch" required :disabled placeholder="main">{{
-        t("tasks.git.baseBranch")
-      }}</Input>
+      <Input v-model="form.baseBranch" required :disabled placeholder="main">
+        {{ t("tasks.git.baseBranch") }}
+      </Input>
       <Input
         v-model="form.branch"
         required
         :disabled
         placeholder="parlance/translations"
         :helper="t('tasks.git.branchHelp')"
-        >{{ t("tasks.git.branch") }}</Input
       >
+        {{ t("tasks.git.branch") }}
+      </Input>
     </div>
     <Input
       v-model="token"
@@ -94,8 +96,9 @@ async function checkAccess() {
       :disabled="disabled || removeToken"
       :placeholder="hasToken ? t('tasks.git.tokenKept') : undefined"
       :helper="t('tasks.git.tokenHelp')"
-      >{{ t("tasks.git.token") }}</Input
     >
+      {{ t("tasks.git.token") }}
+    </Input>
     <Checkbox v-if="hasToken" v-model="removeToken" :disabled>
       <template #description>{{ t("tasks.git.removeToken") }}</template>
     </Checkbox>
@@ -116,8 +119,9 @@ async function checkAccess() {
       :disabled
       placeholder="https://api.github.com"
       :helper="t('tasks.git.apiUrlHelp')"
-      >{{ t("tasks.git.apiUrl") }}</Input
     >
+      {{ t("tasks.git.apiUrl") }}
+    </Input>
 
     <TaskAccessCheck
       :result="check"

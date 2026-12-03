@@ -214,9 +214,9 @@ useCommands(() => {
     <div class="flex flex-wrap items-center gap-3">
       <div class="min-w-0 flex-1">
         <div class="font-semibold">{{ t("tasks.runTasks") }}</div>
-        <Text muted size="sm">{{
-          paused ? t("tasks.pausedHint") : t("tasks.runTasksHint")
-        }}</Text>
+        <Text muted size="sm">
+          {{ paused ? t("tasks.pausedHint") : t("tasks.runTasksHint") }}
+        </Text>
       </div>
       <Switch
         :model-value="!paused"
@@ -260,13 +260,15 @@ useCommands(() => {
               <span class="font-semibold">{{ task.name }}</span>
               <span
                 class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[11px] font-bold text-neutral-600 dark:bg-white/10 dark:text-neutral-300"
-                >{{ t(`tasks.type.${task.type}`) }}</span
               >
+                {{ t(`tasks.type.${task.type}`) }}
+              </span>
               <span
                 v-if="!task.enabled"
                 class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[11px] font-bold text-neutral-500 dark:bg-white/5 dark:text-neutral-400"
-                >{{ t("common.inactive") }}</span
               >
+                {{ t("common.inactive") }}
+              </span>
             </div>
             <div
               class="truncate text-xs text-neutral-500 dark:text-neutral-400"
@@ -317,9 +319,9 @@ useCommands(() => {
           class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-neutral-200 pt-3 dark:border-neutral-800"
         >
           <template v-if="task.lastRun">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">{{
-              t("tasks.lastRun")
-            }}</span>
+            <span class="text-xs text-neutral-500 dark:text-neutral-400">
+              {{ t("tasks.lastRun") }}
+            </span>
             <TaskRunStatus :status="task.lastRun.status" />
             <RelativeTime
               v-if="task.lastRun.startedAt || task.lastRun.createdAt"

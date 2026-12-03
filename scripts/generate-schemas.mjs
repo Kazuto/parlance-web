@@ -9,12 +9,15 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { format } from "prettier";
+import { format } from "oxfmt";
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const server = resolve(web, "../server");
 const output = join(web, "app/lib/api/schemas/parlance");
 const check = process.argv.includes("--check");
+const formatOptions = JSON.parse(
+  readFileSync(join(web, ".oxfmtrc.json"), "utf8"),
+);
 const temporary = check
   ? mkdtempSync(join(tmpdir(), "parlance-schemas-"))
   : null;
@@ -56,14 +59,18 @@ try {
   const generated = files(destination);
 
   for (const file of generated) {
-    const formatted = await format(
-      readFileSync(join(destination, file), "utf8"),
-      {
-        parser: "typescript",
-      },
+    const path = join(destination, file);
+    const { code, errors } = await format(
+      path,
+      readFileSync(path, "utf8"),
+      formatOptions,
     );
 
-    writeFileSync(join(destination, file), formatted);
+    if (errors.length > 0) {
+      throw new Error(`Formatting ${file} failed: ${errors[0].message}`);
+    }
+
+    writeFileSync(path, code);
   }
 
   if (check) {
