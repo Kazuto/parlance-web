@@ -105,8 +105,9 @@ function handleSubmit() {
           teleport-to="body"
           :options="formalityOptions"
           :disabled="isPending"
-          >{{ t("locales.formality") }}</Select
         >
+          {{ t("locales.formality") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t("locales.formalityHelp") }}
         </p>

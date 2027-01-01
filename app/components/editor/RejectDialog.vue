@@ -45,12 +45,12 @@ function confirm() {
 
     <template #footer>
       <div class="flex items-center justify-end gap-3">
-        <Button type="button" ghost @click="emit('close')">{{
-          t("common.cancel")
-        }}</Button>
-        <Button primary :disabled="!comment.trim()" @click="confirm">{{
-          t("review.reject")
-        }}</Button>
+        <Button type="button" ghost @click="emit('close')">
+          {{ t("common.cancel") }}
+        </Button>
+        <Button primary :disabled="!comment.trim()" @click="confirm">
+          {{ t("review.reject") }}
+        </Button>
       </div>
     </template>
   </Dialog>

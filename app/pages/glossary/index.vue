@@ -841,13 +841,14 @@ useEditorCommands({
           >
             <span
               class="mr-1.5 text-[11.5px] font-semibold whitespace-nowrap text-neutral-500 dark:text-neutral-400"
-              >{{
+            >
+              {{
                 t("terminologies.definedCount", {
                   done: definedCount,
                   total: selectedLocaleIds.length,
                 })
-              }}</span
-            >
+              }}
+            </span>
             <BaseIconButton
               v-if="canReview"
               icon="seal-check"
@@ -904,9 +905,9 @@ useEditorCommands({
           class="flex h-full flex-col items-center justify-center gap-2 text-sm text-red-600"
         >
           {{ t("terminologies.terminologyLoadFailed") }}
-          <Button ghost dense @click="() => refetchDetail()">{{
-            t("common.retry")
-          }}</Button>
+          <Button ghost dense @click="() => refetchDetail()">
+            {{ t("common.retry") }}
+          </Button>
         </div>
         <template v-else-if="item && selectedLocaleIds.length > 0">
           <EditorTranslationRow

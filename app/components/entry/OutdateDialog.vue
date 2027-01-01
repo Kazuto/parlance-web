@@ -45,26 +45,31 @@ const direction = computed(() =>
         <span
           v-if="changes!.length > 1"
           class="font-mono text-xs text-neutral-700 dark:text-neutral-300"
-          >{{ change.key }}</span
         >
+          {{ change.key }}
+        </span>
         <span
           class="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400"
-          >{{ t("context.sourceBefore") }}</span
         >
+          {{ t("context.sourceBefore") }}
+        </span>
         <del
           class="rounded-xl bg-neutral-100 px-2.5 py-2 text-[13px] leading-normal whitespace-pre-wrap text-neutral-600 decoration-red-400/60 squircle dark:bg-black/20 dark:text-neutral-300"
           :dir="direction"
-          >{{ change.before }}</del
         >
+          {{ change.before }}
+        </del>
         <span
           class="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400"
-          >{{ t("context.sourceNow") }}</span
         >
+          {{ t("context.sourceNow") }}
+        </span>
         <ins
           class="rounded-xl bg-neutral-100 px-2.5 py-2 text-[13px] leading-normal whitespace-pre-wrap no-underline squircle dark:bg-black/30 dark:text-neutral-100"
           :dir="direction"
-          >{{ change.after }}</ins
         >
+          {{ change.after }}
+        </ins>
       </li>
     </ul>
     <template #footer>

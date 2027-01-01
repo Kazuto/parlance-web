@@ -91,8 +91,9 @@ const tableItems = computed(() => data.value?.entries ?? []);
       <template #defaultTranslation="{ item }">
         <span
           class="line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400"
-          >{{ item.defaultTranslation }}</span
         >
+          {{ item.defaultTranslation }}
+        </span>
       </template>
       <template #deletedAt="{ item }">
         <RelativeTime v-if="item.deletedAt" :timestamp="item.deletedAt" />

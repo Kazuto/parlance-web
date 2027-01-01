@@ -142,8 +142,9 @@ const VISIBLE_TAGS = 3;
       <template #description="{ item }">
         <span
           class="line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400"
-          >{{ item.description }}</span
         >
+          {{ item.description }}
+        </span>
       </template>
       <template #tags="{ item }">
         <div v-if="item.tags?.length" class="flex flex-wrap items-center gap-1">
@@ -151,15 +152,17 @@ const VISIBLE_TAGS = 3;
             v-for="tag in item.tags.slice(0, VISIBLE_TAGS)"
             :key="tag.id ?? undefined"
             dense
-            >{{ tag.name }}</ScopeTagChip
           >
+            {{ tag.name }}
+          </ScopeTagChip>
           <span
             v-if="item.tags.length > VISIBLE_TAGS"
             class="text-xs text-neutral-500 dark:text-neutral-400"
-            >{{
-              t("common.moreCount", { count: item.tags.length - VISIBLE_TAGS })
-            }}</span
           >
+            {{
+              t("common.moreCount", { count: item.tags.length - VISIBLE_TAGS })
+            }}
+          </span>
         </div>
       </template>
       <template #createdAt="{ item }">

@@ -15,12 +15,12 @@ const { t } = useI18n();
     </p>
     <template #footer>
       <div class="flex justify-end gap-3">
-        <Button type="button" ghost @click="emit('close')">{{
-          t("common.cancel")
-        }}</Button>
-        <Button type="button" destructive @click="emit('confirm')">{{
-          t("common.discard")
-        }}</Button>
+        <Button type="button" ghost @click="emit('close')">
+          {{ t("common.cancel") }}
+        </Button>
+        <Button type="button" destructive @click="emit('confirm')">
+          {{ t("common.discard") }}
+        </Button>
       </div>
     </template>
   </Dialog>

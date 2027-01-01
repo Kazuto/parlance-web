@@ -74,19 +74,21 @@ const unlisted = computed(
           <span
             class="truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400"
             :title="entry.key ?? ''"
-            >{{ entry.key }}</span
           >
+            {{ entry.key }}
+          </span>
           <span
             class="shrink-0 rounded-[6px] px-1.5 py-0.5 text-[10.5px] font-bold squircle"
             :class="entry.unscoped ? NEUTRAL : DELETED"
-            >{{
+          >
+            {{
               t(
                 entry.unscoped
                   ? "importPreview.unscoped"
                   : "importPreview.deleted",
               )
-            }}</span
-          >
+            }}
+          </span>
         </div>
         <p
           class="text-[12.5px] break-words whitespace-pre-wrap text-neutral-500 dark:text-neutral-400"

@@ -97,8 +97,9 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
         <code
           class="min-w-0 flex-1 rounded-lg bg-neutral-100 px-2 py-1.5 font-mono text-xs break-all dark:bg-white/5"
           data-testid="api-token-secret"
-          >{{ secret }}</code
         >
+          {{ secret }}
+        </code>
         <BaseIconButton
           :icon="copied ? 'check' : 'copy'"
           :label="t(copied ? 'common.copied' : 'apiTokens.copy')"
@@ -123,8 +124,9 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
         teleport-to="body"
         :options="lifetimeOptions"
         :disabled="isPending"
-        >{{ t("apiTokens.expires") }}</Select
       >
+        {{ t("apiTokens.expires") }}
+      </Select>
       <Alert v-if="error" variant="danger" dense persistent>
         {{ error }}
       </Alert>

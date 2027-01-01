@@ -92,8 +92,9 @@ function handleSubmit() {
         :placeholder="
           t(pendingOptions.length ? 'releases.select' : 'releases.nonePending')
         "
-        >{{ t("entries.bulkAddReleases") }}</Select
       >
+        {{ t("entries.bulkAddReleases") }}
+      </Select>
       <Select
         v-model="removeReleaseIds"
         teleport-to="body"
@@ -103,8 +104,9 @@ function handleSubmit() {
         :placeholder="
           t(pendingOptions.length ? 'releases.select' : 'releases.nonePending')
         "
-        >{{ t("entries.bulkRemoveReleases") }}</Select
       >
+        {{ t("entries.bulkRemoveReleases") }}
+      </Select>
       <p class="text-sm text-neutral-500 dark:text-neutral-400">
         {{ t("entries.bulkReleasesHint") }}
       </p>

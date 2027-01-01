@@ -88,9 +88,9 @@ watch(() => props.disabled, close);
       @click="toggle"
     >
       {{ t("common.filters") }}
-      <Badge v-if="activeCount" dense pill class="ml-1">{{
-        activeCount
-      }}</Badge>
+      <Badge v-if="activeCount" dense pill class="ml-1">
+        {{ activeCount }}
+      </Badge>
     </Button>
   </div>
   <Teleport to="body">
@@ -107,9 +107,9 @@ watch(() => props.disabled, close);
       @keydown="onKeydown"
     >
       <div class="flex items-center justify-between gap-2">
-        <span class="text-sm font-medium dark:text-neutral-100">{{
-          t("common.filters")
-        }}</span>
+        <span class="text-sm font-medium dark:text-neutral-100">
+          {{ t("common.filters") }}
+        </span>
         <Button
           type="button"
           ghost

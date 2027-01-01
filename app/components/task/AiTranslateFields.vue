@@ -35,8 +35,9 @@ const targetOptions = computed(() =>
         teleport-to="body"
         :options="sourceOptions"
         :disabled
-        >{{ t("tasks.ai.source") }}</Select
       >
+        {{ t("tasks.ai.source") }}
+      </Select>
       <Select
         v-model="form.targetLocaleIds"
         teleport-to="body"
@@ -44,8 +45,9 @@ const targetOptions = computed(() =>
         :options="targetOptions"
         :disabled
         :placeholder="t('tasks.allOtherLanguages')"
-        >{{ t("tasks.ai.targets") }}</Select
       >
+        {{ t("tasks.ai.targets") }}
+      </Select>
     </div>
     <Select
       v-model="form.scopeIds"
@@ -54,16 +56,18 @@ const targetOptions = computed(() =>
       :options="scopeOptions"
       :disabled
       :placeholder="t('scopes.all')"
-      >{{ t("nav.scopes") }}</Select
     >
+      {{ t("nav.scopes") }}
+    </Select>
     <NumberInput
       v-model="form.maxPairs"
       :min="1"
       :max="5000"
       :disabled
       :helper="t('tasks.ai.maxPairsHelp')"
-      >{{ t("tasks.ai.maxPairs") }}</NumberInput
     >
+      {{ t("tasks.ai.maxPairs") }}
+    </NumberInput>
     <Checkbox
       v-model="form.applyTerminology"
       :disabled

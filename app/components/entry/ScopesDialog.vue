@@ -80,8 +80,9 @@ function handleSubmit() {
         :options="addOptions"
         :disabled="isPending || scopesLoading"
         :placeholder="t('scopes.select')"
-        >{{ t("entries.bulkAddScopes") }}</Select
       >
+        {{ t("entries.bulkAddScopes") }}
+      </Select>
       <Select
         v-model="removeScopeIds"
         teleport-to="body"
@@ -89,8 +90,9 @@ function handleSubmit() {
         :options="removeOptions"
         :disabled="isPending || scopesLoading"
         :placeholder="t('scopes.select')"
-        >{{ t("entries.bulkRemoveScopes") }}</Select
       >
+        {{ t("entries.bulkRemoveScopes") }}
+      </Select>
       <p class="text-sm text-neutral-500 dark:text-neutral-400">
         {{ t("entries.bulkScopesHint") }}
       </p>

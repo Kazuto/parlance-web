@@ -88,8 +88,9 @@ async function copyKey(key: string) {
             "
             class="cursor-pointer"
             @click="scope.id && emit('toggleScope', scope.id)"
-            >{{ scope.name }}</ScopeChip
           >
+            {{ scope.name }}
+          </ScopeChip>
           <ScopeTagChip
             v-for="tag in entry.tags ?? []"
             :key="tag.id ?? undefined"
@@ -107,8 +108,9 @@ async function copyKey(key: string) {
             @click="
               tag.id && tag.scopeId && emit('toggleTag', tag.id, tag.scopeId)
             "
-            >{{ tag.name }}</ScopeTagChip
           >
+            {{ tag.name }}
+          </ScopeTagChip>
         </div>
         <button
           v-else-if="entry"
@@ -136,13 +138,14 @@ async function copyKey(key: string) {
             "
             class="cursor-pointer"
             @click="release.id && emit('toggleRelease', release.id)"
-            >{{
+          >
+            {{
               t("releases.chip", {
                 name: release.name,
                 date: releaseDate(release),
               })
-            }}</ReleaseChip
-          >
+            }}
+          </ReleaseChip>
         </div>
       </div>
       <p
@@ -155,13 +158,14 @@ async function copyKey(key: string) {
     <div v-if="entry" class="flex shrink-0 items-center gap-2">
       <span
         class="mr-1.5 text-[11.5px] font-semibold whitespace-nowrap text-neutral-500 dark:text-neutral-400"
-        >{{
+      >
+        {{
           t("entries.translatedCount", {
             done: translatedCount,
             total: localeCount,
           })
-        }}</span
-      >
+        }}
+      </span>
       <span
         v-if="isTranslating"
         role="status"

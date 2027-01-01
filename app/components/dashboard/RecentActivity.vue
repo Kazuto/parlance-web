@@ -76,9 +76,9 @@ function subjectLink(item: ActivityItem) {
       class="flex flex-col items-center gap-2 py-8 text-sm text-red-600"
     >
       {{ t("activity.loadFailed") }}
-      <Button ghost dense @click="() => refetch()">{{
-        t("common.retry")
-      }}</Button>
+      <Button ghost dense @click="() => refetch()">
+        {{ t("common.retry") }}
+      </Button>
     </div>
     <p
       v-else-if="!items.length"
@@ -117,8 +117,9 @@ function subjectLink(item: ActivityItem) {
                 v-if="subjectLink(item)"
                 :to="subjectLink(item)"
                 class="rounded-sm font-mono text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-primary-400"
-                >{{ item.subjectLabel }}</NuxtLink
               >
+                {{ item.subjectLabel }}
+              </NuxtLink>
               <span v-else class="font-medium">{{ countLabel(item) }}</span>
             </template>
             <template #where>{{ whereLabel(item) }}</template>

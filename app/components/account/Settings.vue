@@ -180,16 +180,18 @@ async function changePassword() {
             required
             autocomplete="name"
             :disabled="store.update.isPending"
-            >{{ t("common.name") }}</Input
           >
+            {{ t("common.name") }}
+          </Input>
           <Input
             v-model="profile.email"
             required
             type="email"
             autocomplete="email"
             :disabled="store.update.isPending"
-            >{{ t("common.email") }}</Input
           >
+            {{ t("common.email") }}
+          </Input>
         </div>
         <Button
           type="submit"
@@ -218,22 +220,25 @@ async function changePassword() {
             type="password"
             autocomplete="current-password"
             :disabled="store.changePassword.isPending"
-            >{{ t("account.currentPassword") }}</Input
           >
+            {{ t("account.currentPassword") }}
+          </Input>
           <Input
             v-model="password.next"
             type="password"
             autocomplete="new-password"
             :disabled="store.changePassword.isPending"
-            >{{ t("account.newPassword") }}</Input
           >
+            {{ t("account.newPassword") }}
+          </Input>
           <Input
             v-model="password.confirm"
             type="password"
             autocomplete="new-password"
             :disabled="store.changePassword.isPending"
-            >{{ t("common.confirmPassword") }}</Input
           >
+            {{ t("common.confirmPassword") }}
+          </Input>
         </div>
         <p v-if="passwordError" role="alert" class="text-sm text-red-600">
           {{ passwordError }}

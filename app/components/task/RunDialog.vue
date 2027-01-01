@@ -89,8 +89,7 @@ async function cancelRun() {
         <div class="text-sm font-medium">{{ t("tasks.log") }}</div>
         <pre
           class="max-h-80 overflow-auto rounded-xl bg-neutral-100 p-3 font-mono text-xs leading-5 whitespace-pre-wrap dark:bg-white/5"
-          >{{ run.log || t("tasks.noLog") }}</pre
-        >
+          >{{ run.log || t("tasks.noLog") }}</pre>
       </div>
     </div>
 

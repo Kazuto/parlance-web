@@ -15,12 +15,14 @@ const { t } = useI18n();
   >
     <span
       class="flex items-center border-r border-neutral-200 px-4 dark:border-white/5"
-      >{{ t("common.language") }}</span
     >
+      {{ t("common.language") }}
+    </span>
     <span
       class="flex items-center border-r border-neutral-200 px-4 dark:border-white/5"
-      >{{ textLabel }}</span
     >
+      {{ textLabel }}
+    </span>
     <span class="flex items-center px-3">{{ t("common.actions") }}</span>
   </div>
 </template>

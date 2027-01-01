@@ -82,8 +82,9 @@ const similarity = (entry: SimilarEntry) => Number(entry.similarity ?? 0);
         <span
           class="min-h-6.5 content-center self-center truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400"
           :title="entry.key ?? ''"
-          >{{ entry.key }}</span
         >
+          {{ entry.key }}
+        </span>
         <BaseIconButton
           dense
           class="self-center"
@@ -107,8 +108,9 @@ const similarity = (entry: SimilarEntry) => Number(entry.similarity ?? 0);
               : 'bg-neutral-100 text-neutral-600 dark:bg-white/10 dark:text-neutral-300'
           "
           :title="t('context.similarSimilarity')"
-          >{{ percent.format(similarity(entry)) }}</span
         >
+          {{ percent.format(similarity(entry)) }}
+        </span>
       </li>
     </ol>
     <p

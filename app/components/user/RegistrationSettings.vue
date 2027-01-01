@@ -31,9 +31,9 @@ async function setOpen(value: boolean) {
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 flex-1">
         <Headline :level="4">{{ t("registration.title") }}</Headline>
-        <Text muted size="sm">{{
-          open ? t("registration.openHint") : t("registration.closedHint")
-        }}</Text>
+        <Text muted size="sm">
+          {{ open ? t("registration.openHint") : t("registration.closedHint") }}
+        </Text>
       </div>
       <Switch
         :model-value="open"

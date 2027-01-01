@@ -167,18 +167,21 @@ useCommands(() =>
               <span
                 v-if="!hook.enabled"
                 class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[11px] font-bold text-neutral-500 dark:bg-white/5 dark:text-neutral-400"
-                >{{ t("common.inactive") }}</span
               >
+                {{ t("common.inactive") }}
+              </span>
               <span
                 v-if="hook.format && hook.format !== 'WEBHOOK_FORMAT_JSON'"
                 class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[11px] font-bold text-neutral-600 dark:bg-white/10 dark:text-neutral-300"
-                >{{ t(`webhooks.format.${hook.format}`) }}</span
               >
+                {{ t(`webhooks.format.${hook.format}`) }}
+              </span>
               <span
                 v-if="hook.hasSecret"
                 class="rounded-md bg-neutral-100 px-1.5 py-0.5 text-[11px] font-bold text-neutral-600 dark:bg-white/10 dark:text-neutral-300"
-                >{{ t("webhooks.signed") }}</span
               >
+                {{ t("webhooks.signed") }}
+              </span>
             </div>
             <div
               class="truncate font-mono text-xs text-neutral-500 dark:text-neutral-400"
@@ -265,9 +268,9 @@ useCommands(() =>
           class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-neutral-200 pt-3 dark:border-neutral-800"
         >
           <template v-if="hook.lastDelivery">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">{{
-              t("webhooks.lastDelivery")
-            }}</span>
+            <span class="text-xs text-neutral-500 dark:text-neutral-400">
+              {{ t("webhooks.lastDelivery") }}
+            </span>
             <WebhookDeliveryStatus :status="hook.lastDelivery.status" />
             <RelativeTime
               v-if="hook.lastDelivery.createdAt"

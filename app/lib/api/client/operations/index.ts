@@ -14,7 +14,7 @@ import {
   withCtx,
 } from "vue";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 export type AnyOperation = Operation<any, any, any>;
 
 export type BaseCreateOptions<Input, Output> = {
@@ -33,7 +33,7 @@ export type MiddlewareResult = {
 };
 
 export type RequestOptions = Omit<KyOptions, "searchParams"> & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   searchParams?: Record<string, any>;
   url: string;
 };
@@ -51,7 +51,7 @@ type Context = {
 export abstract class Operation<
   Input,
   Output,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   ExtraParameters extends any[] = [],
 > {
   /** For types only! */

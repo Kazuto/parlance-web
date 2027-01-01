@@ -307,8 +307,9 @@ defineExpose({
         :options="localeOptions"
         :disabled="isPending"
         :placeholder="t('transfer.selectLanguage')"
-        >{{ t("common.language") }}</Select
       >
+        {{ t("common.language") }}
+      </Select>
       <div class="space-y-1">
         <Select
           :model-value="format"
@@ -316,8 +317,9 @@ defineExpose({
           :options="formatOptions"
           :disabled="isPending"
           @update:model-value="pickFormat"
-          >{{ t("common.format") }}</Select
         >
+          {{ t("common.format") }}
+        </Select>
         <p
           v-if="formatFromScopes"
           class="text-xs text-neutral-500 dark:text-neutral-400"
@@ -334,8 +336,9 @@ defineExpose({
           :disabled="isPending || scopesLoading"
           :invalid="!!scopeError"
           :placeholder="t(action === 'import' ? 'scopes.select' : 'scopes.all')"
-          >{{ t("nav.scopes") }}</Select
         >
+          {{ t("nav.scopes") }}
+        </Select>
         <p v-if="scopeError" role="alert" class="text-xs text-red-600">
           {{ t("scopes.loadFailed") }}
         </p>
@@ -357,8 +360,9 @@ defineExpose({
           :options="tagOptions"
           :disabled="isPending"
           :placeholder="t('tags.select')"
-          >{{ t("tags.title") }}</Select
         >
+          {{ t("tags.title") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t("tags.exportHelp") }}
         </p>
@@ -369,8 +373,9 @@ defineExpose({
           teleport-to="body"
           :options="modeOptions"
           :disabled="isPending"
-          >{{ t("transfer.behavior") }}</Select
         >
+          {{ t("transfer.behavior") }}
+        </Select>
         <Checkbox
           v-if="canApprove"
           v-model="approve"
@@ -400,8 +405,9 @@ defineExpose({
           :helper="
             t(format === 'po' ? 'transfer.poImportHelp' : 'transfer.importHelp')
           "
-          >{{ t("transfer.file") }}</Dropzone
         >
+          {{ t("transfer.file") }}
+        </Dropzone>
       </template>
       <Checkbox
         v-if="action === 'export'"
@@ -487,14 +493,15 @@ defineExpose({
         ghost
         :disabled="isPending"
         @click="back"
-        >{{ t("common.back") }}</Button
       >
-      <Button v-if="result" type="button" @click="startOver">{{
-        t("transfer.importAnother")
-      }}</Button>
-      <Button v-else type="submit" primary :disabled="!canSubmit">{{
-        submitLabel
-      }}</Button>
+        {{ t("common.back") }}
+      </Button>
+      <Button v-if="result" type="button" @click="startOver">
+        {{ t("transfer.importAnother") }}
+      </Button>
+      <Button v-else type="submit" primary :disabled="!canSubmit">
+        {{ submitLabel }}
+      </Button>
     </div>
   </form>
 </template>

@@ -107,16 +107,14 @@ async function redeliver() {
         <div class="text-sm font-medium">{{ t("webhooks.payload") }}</div>
         <pre
           class="max-h-80 overflow-auto rounded-xl bg-neutral-100 p-3 font-mono text-xs leading-5 whitespace-pre-wrap dark:bg-white/5"
-          >{{ formatBody(delivery.payload ?? "") }}</pre
-        >
+          >{{ formatBody(delivery.payload ?? "") }}</pre>
       </div>
 
       <div v-if="delivery.responseBody" class="space-y-1">
         <div class="text-sm font-medium">{{ t("webhooks.responseBody") }}</div>
         <pre
           class="max-h-60 overflow-auto rounded-xl bg-neutral-100 p-3 font-mono text-xs leading-5 whitespace-pre-wrap dark:bg-white/5"
-          >{{ formatBody(delivery.responseBody) }}</pre
-        >
+          >{{ formatBody(delivery.responseBody) }}</pre>
       </div>
     </div>
 

@@ -102,8 +102,9 @@ const usable = (match: TranslationMemoryMatch) =>
         <span
           class="col-span-2 min-h-6.5 content-center self-center truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400"
           :title="match.key ?? ''"
-          >{{ match.key }}</span
         >
+          {{ match.key }}
+        </span>
         <BaseIconButton
           v-if="usable(match)"
           dense
@@ -122,8 +123,9 @@ const usable = (match: TranslationMemoryMatch) =>
         <abbr
           class="col-start-1 font-mono text-[10px] text-neutral-500 no-underline dark:text-neutral-400"
           :title="sourceLocaleName"
-          >{{ sourceLocaleCode }}</abbr
         >
+          {{ sourceLocaleCode }}
+        </abbr>
         <p
           class="text-[12.5px] break-words whitespace-pre-wrap text-neutral-500 dark:text-neutral-400"
           :dir="sourceDirection"
@@ -139,13 +141,15 @@ const usable = (match: TranslationMemoryMatch) =>
               : 'bg-neutral-100 text-neutral-600 dark:bg-white/10 dark:text-neutral-300'
           "
           :title="t('context.memorySimilarity', { language: sourceLocaleName })"
-          >{{ percent.format(similarity(match)) }}</span
         >
+          {{ percent.format(similarity(match)) }}
+        </span>
         <abbr
           class="col-start-1 font-mono text-[10px] text-neutral-500 no-underline dark:text-neutral-400"
           :title="localeName"
-          >{{ localeCode }}</abbr
         >
+          {{ localeCode }}
+        </abbr>
         <p
           class="col-span-2 text-sm break-words whitespace-pre-wrap dark:text-neutral-100"
           :dir="direction"

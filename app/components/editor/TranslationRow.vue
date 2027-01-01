@@ -138,19 +138,22 @@ const contextButtonClass = computed(() =>
         />
         <span
           class="truncate text-[13px] font-bold transition-colors group-hover:text-primary-600 dark:group-hover:text-primary-300"
-          >{{ localeName }}</span
         >
+          {{ localeName }}
+        </span>
         <span
           class="shrink-0 font-mono text-[10px] text-neutral-500 dark:text-neutral-400"
-          >{{ localeCode }}</span
         >
+          {{ localeCode }}
+        </span>
         <span v-if="dirty" class="sr-only">({{ t("common.unsaved") }})</span>
       </label>
       <span
         v-if="isDefault"
         class="ml-3 self-start rounded-[6px] bg-primary-50 px-1.5 py-0.5 text-[10.5px] font-bold text-primary-700 squircle dark:bg-primary-400/15 dark:text-primary-300"
-        >{{ t("common.default") }}</span
       >
+        {{ t("common.default") }}
+      </span>
       <Tooltip
         v-else-if="outdated"
         :content="t('review.outdatedHint')"
@@ -252,8 +255,9 @@ const contextButtonClass = computed(() =>
           <span
             v-if="marker === 'draft'"
             class="block rounded-[6px] bg-white px-1.5 py-0.5 text-[10.5px] font-bold text-neutral-500 squircle dark:bg-white/10 dark:text-neutral-300"
-            >{{ t("review.draft") }}</span
           >
+            {{ t("review.draft") }}
+          </span>
           <Icon
             v-else
             :name="marker === 'approved' ? 'seal-check' : 'chat-circle-text'"

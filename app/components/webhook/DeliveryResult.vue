@@ -10,16 +10,18 @@ const { t } = useI18n();
 
 <template>
   <span class="min-w-0 text-xs text-neutral-500 dark:text-neutral-400">
-    <template v-if="delivery.status === 'WEBHOOK_DELIVERY_STATUS_SUCCEEDED'">{{
-      t("webhooks.answered", {
-        status: delivery.responseStatus ?? 0,
-        ms: delivery.durationMs ?? 0,
-      })
-    }}</template>
+    <template v-if="delivery.status === 'WEBHOOK_DELIVERY_STATUS_SUCCEEDED'">
+      {{
+        t("webhooks.answered", {
+          status: delivery.responseStatus ?? 0,
+          ms: delivery.durationMs ?? 0,
+        })
+      }}
+    </template>
     <template v-else>
-      <span v-if="delivery.error" class="text-red-600 dark:text-rose-300">{{
-        delivery.error
-      }}</span>
+      <span v-if="delivery.error" class="text-red-600 dark:text-rose-300">
+        {{ delivery.error }}
+      </span>
       <template
         v-if="
           delivery.status === 'WEBHOOK_DELIVERY_STATUS_PENDING' &&

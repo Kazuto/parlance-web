@@ -215,8 +215,9 @@ function handleSubmit() {
           :options="formatOptions"
           :disabled="isPending"
           @update:model-value="pickFormat($event as WebhookFormat)"
-          >{{ t("common.format") }}</Select
         >
+          {{ t("common.format") }}
+        </Select>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">
           {{ t(`webhooks.formatHelp.${form.format}`) }}
         </p>

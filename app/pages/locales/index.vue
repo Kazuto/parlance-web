@@ -239,9 +239,9 @@ const permanentDeleteDialogItem = ref<Locale | undefined>(undefined);
                 <Icon name="check" class="w-3 h-3" />
               </Badge>
             </Tooltip>
-            <Badge v-if="formalityLabel(item)">{{
-              formalityLabel(item)
-            }}</Badge>
+            <Badge v-if="formalityLabel(item)">
+              {{ formalityLabel(item) }}
+            </Badge>
           </div>
         </template>
         <template #translations="{ item }">

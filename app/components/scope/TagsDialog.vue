@@ -217,14 +217,15 @@ function close() {
             <ScopeTagChip dense class="min-w-0">{{ tag.name }}</ScopeTagChip>
             <span
               class="flex-1 text-xs whitespace-nowrap text-neutral-500 dark:text-neutral-400"
-              >{{
+            >
+              {{
                 t(
                   "tags.entryCount",
                   { count: tag.entryCount ?? 0 },
                   tag.entryCount ?? 0,
                 )
-              }}</span
-            >
+              }}
+            </span>
             <BaseActionButtons
               :disabled="isPending"
               :edit-label="t('tags.renameLabel', { name: tag.name ?? '' })"

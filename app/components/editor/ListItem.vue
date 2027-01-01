@@ -44,8 +44,9 @@ const { t } = useI18n();
           <span
             class="min-w-0 truncate"
             :class="{ 'font-mono text-[12.5px]': mono }"
-            >{{ label }}</span
           >
+            {{ label }}
+          </span>
           <template #content><slot name="tooltip" /></template>
         </Tooltip>
         <span class="flex-1" aria-hidden="true" />
@@ -55,42 +56,48 @@ const { t } = useI18n();
         class="min-w-0 flex-1 truncate"
         :class="{ 'font-mono text-[12.5px]': mono }"
         :title="label"
-        >{{ label }}</span
       >
+        {{ label }}
+      </span>
       <span
         v-if="unsaved"
         class="shrink-0 text-xs font-medium text-yellow-700 dark:text-amber-300"
         :title="t('entries.unsavedTranslations')"
-        >{{ t("common.unsaved") }}</span
       >
+        {{ t("common.unsaved") }}
+      </span>
       <template v-else>
         <Tooltip v-if="draftCount" :content="draftLabel">
           <span
             class="grid h-4 min-w-4 shrink-0 place-items-center rounded-[6px] bg-yellow-50 px-1 text-[10px] font-bold text-yellow-700 squircle dark:bg-amber-400/15 dark:text-amber-300"
             :aria-label="draftLabel"
-            >{{ draftCount }}</span
           >
+            {{ draftCount }}
+          </span>
         </Tooltip>
         <Tooltip v-if="outdatedCount" :content="outdatedLabel">
           <span
             class="grid h-4 min-w-4 shrink-0 place-items-center rounded-[6px] bg-orange-50 px-1 text-[10px] font-bold text-orange-700 squircle dark:bg-orange-400/15 dark:text-orange-300"
             :aria-label="outdatedLabel"
-            >{{ outdatedCount }}</span
           >
+            {{ outdatedCount }}
+          </span>
         </Tooltip>
         <Tooltip v-if="missingCount > 0" :content="missingLabel">
           <span
             class="grid h-4 min-w-4 shrink-0 place-items-center rounded-[6px] bg-red-50 px-1 text-[10px] font-bold text-red-500 squircle dark:bg-rose-500/15 dark:text-rose-300"
             :aria-label="missingLabel"
-            >{{ missingCount }}</span
           >
+            {{ missingCount }}
+          </span>
         </Tooltip>
       </template>
     </span>
     <span
       v-if="detail"
       class="min-w-0 truncate text-[11px] text-neutral-500 dark:text-neutral-400"
-      >{{ detail }}</span
     >
+      {{ detail }}
+    </span>
   </span>
 </template>

@@ -67,8 +67,9 @@ const rows = computed(() =>
             <span
               v-if="row.name !== row.code"
               class="ml-1 font-mono text-xs font-normal text-neutral-500 dark:text-neutral-400"
-              >{{ row.code }}</span
             >
+              {{ row.code }}
+            </span>
           </span>
           <span class="text-neutral-600 tabular-nums dark:text-neutral-300"
             >{{ row.percentage }}%</span
